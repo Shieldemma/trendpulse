@@ -1,15 +1,15 @@
 {
  "summary": {
   "as_of": "2026-12-16",
-  "posts_total": 91886,
+  "posts_total": 91888,
   "posts_week": 3436,
-  "problems_week": 38,
+  "problems_week": 20,
   "communities_week": 3,
   "first_post": "2026-06-19",
   "by_source": {
-   "hackernews": 91886
+   "hackernews": 91888
   },
-  "classified_share": 0.2444659687003461
+  "classified_share": 0.24447153055894133
  },
  "window": {
   "days": 90,
@@ -38,7 +38,7 @@
    "change_high": 0.8828649234037442,
    "z": 10.86447384468043,
    "p_value": 1.7020143025297162e-27,
-   "problem_posts": 16,
+   "problem_posts": 15,
    "enough_data": true,
    "significant": true,
    "direction": "rising"
@@ -54,7 +54,7 @@
    "change_high": 1.0167819634901987,
    "z": 2.933741355392688,
    "p_value": 0.0033490315914757422,
-   "problem_posts": 3,
+   "problem_posts": 2,
    "enough_data": true,
    "significant": true,
    "direction": "rising"
@@ -70,7 +70,7 @@
    "change_high": 0.2678689062935762,
    "z": 1.9894803926733573,
    "p_value": 0.04664820390347313,
-   "problem_posts": 19,
+   "problem_posts": 5,
    "enough_data": true,
    "significant": true,
    "direction": "rising"
@@ -86,7 +86,7 @@
    "change_high": 0.1742565878930289,
    "z": 2.0298861679010853,
    "p_value": 0.04236811140507004,
-   "problem_posts": 27,
+   "problem_posts": 9,
    "enough_data": true,
    "significant": true,
    "direction": "rising"
@@ -118,7 +118,7 @@
    "change_high": 0.2532281624046264,
    "z": 0.9301295066391607,
    "p_value": 0.35230403502943974,
-   "problem_posts": 3,
+   "problem_posts": 1,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -134,7 +134,7 @@
    "change_high": 0.20144648646729757,
    "z": 1.2577687166832914,
    "p_value": 0.2084754124495781,
-   "problem_posts": 8,
+   "problem_posts": 4,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -182,7 +182,7 @@
    "change_high": 0.07945720478436469,
    "z": -0.24146927334077672,
    "p_value": 0.8091914282979066,
-   "problem_posts": 18,
+   "problem_posts": 10,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -198,7 +198,7 @@
    "change_high": 0.11041185079600879,
    "z": -0.35584759832379476,
    "p_value": 0.721954700803466,
-   "problem_posts": 11,
+   "problem_posts": 8,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -214,7 +214,7 @@
    "change_high": 0.12492395484691854,
    "z": -0.6134364110911757,
    "p_value": 0.5395878166575722,
-   "problem_posts": 9,
+   "problem_posts": 7,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -230,7 +230,7 @@
    "change_high": 0.08970111582412277,
    "z": -0.7902393815082728,
    "p_value": 0.42938798093638997,
-   "problem_posts": 7,
+   "problem_posts": 3,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -246,7 +246,7 @@
    "change_high": 0.0353592465729633,
    "z": -1.2488264301254373,
    "p_value": 0.21172856476299645,
-   "problem_posts": 17,
+   "problem_posts": 9,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -262,7 +262,7 @@
    "change_high": 0.12110852652404613,
    "z": -0.7966519646368684,
    "p_value": 0.42565318878359987,
-   "problem_posts": 7,
+   "problem_posts": 5,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -278,7 +278,7 @@
    "change_high": -0.02396674140646249,
    "z": -2.72280668016263,
    "p_value": 0.006472992329832016,
-   "problem_posts": 51,
+   "problem_posts": 33,
    "enough_data": true,
    "significant": true,
    "direction": "falling"
@@ -294,7 +294,7 @@
    "change_high": 0.016513531811705784,
    "z": -1.70604059989949,
    "p_value": 0.08800052072284166,
-   "problem_posts": 3,
+   "problem_posts": 1,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -310,7 +310,7 @@
    "change_high": 0.11771731058103518,
    "z": -1.092713856100602,
    "p_value": 0.2745194541561358,
-   "problem_posts": 6,
+   "problem_posts": 2,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -358,7 +358,7 @@
    "change_high": 0.4271956696714554,
    "z": -0.6846374749507189,
    "p_value": 0.4935727131036358,
-   "problem_posts": 2,
+   "problem_posts": 1,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -374,7 +374,7 @@
    "change_high": 0.007126792883654254,
    "z": -1.8936992358360314,
    "p_value": 0.058264942824553856,
-   "problem_posts": 8,
+   "problem_posts": 3,
    "enough_data": true,
    "significant": false,
    "direction": "flat"
@@ -390,7 +390,7 @@
    "change_high": -0.07429708243380861,
    "z": -3.038120766039721,
    "p_value": 0.0023805853077290737,
-   "problem_posts": 4,
+   "problem_posts": 3,
    "enough_data": true,
    "significant": true,
    "direction": "falling"
@@ -406,7 +406,7 @@
    "change_high": -0.05705981122098769,
    "z": -2.5987543282666725,
    "p_value": 0.009356270738865599,
-   "problem_posts": 13,
+   "problem_posts": 11,
    "enough_data": true,
    "significant": true,
    "direction": "falling"
@@ -1335,17 +1335,6 @@
    "created_at": "2026-12-09"
   },
   {
-   "final_theme": "Legal & GovTech",
-   "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
-   "llm_problem": "",
-   "community": "hackernews",
-   "source": "hackernews",
-   "points": 83,
-   "comments": 45,
-   "url": "https://news.ycombinator.com/item?id=50891739",
-   "created_at": "2026-12-14"
-  },
-  {
    "final_theme": "Other",
    "title": "Ask HN: Is there is any open source Hacker News alternative?",
    "llm_problem": "",
@@ -1390,17 +1379,6 @@
    "created_at": "2026-12-13"
   },
   {
-   "final_theme": "Dev Tools",
-   "title": "Show HN: DeskDive – 16 MB Rust open-source alternative to OpenAI Skydive",
-   "llm_problem": "",
-   "community": "show_hn",
-   "source": "hackernews",
-   "points": 31,
-   "comments": 7,
-   "url": "https://news.ycombinator.com/item?id=50905062",
-   "created_at": "2026-12-15"
-  },
-  {
    "final_theme": "Other",
    "title": "Ask HN: AI Engineers, how do you deal with overwhelm?",
    "llm_problem": "",
@@ -1423,28 +1401,6 @@
    "created_at": "2026-12-13"
   },
   {
-   "final_theme": "Cloud & DevOps",
-   "title": "Encore raise €6M as alternative to Terraform",
-   "llm_problem": "",
-   "community": "hackernews",
-   "source": "hackernews",
-   "points": 13,
-   "comments": 4,
-   "url": "https://news.ycombinator.com/item?id=50822427",
-   "created_at": "2026-12-09"
-  },
-  {
-   "final_theme": "AI Agents",
-   "title": "Show HN: I built a desktop app for creating and exporting color systems",
-   "llm_problem": "",
-   "community": "show_hn",
-   "source": "hackernews",
-   "points": 11,
-   "comments": 3,
-   "url": "https://news.ycombinator.com/item?id=50846278",
-   "created_at": "2026-12-10"
-  },
-  {
    "final_theme": "Hardware & Robotics",
    "title": "Ask HN: Where's Rosie? Is she worth finding?",
    "llm_problem": "",
@@ -1454,17 +1410,6 @@
    "comments": 3,
    "url": "https://news.ycombinator.com/item?id=50886027",
    "created_at": "2026-12-14"
-  },
-  {
-   "final_theme": "Healthcare",
-   "title": "Alternative to Medicare for All",
-   "llm_problem": "",
-   "community": "hackernews",
-   "source": "hackernews",
-   "points": 4,
-   "comments": 4,
-   "url": "https://news.ycombinator.com/item?id=50829639",
-   "created_at": "2026-12-09"
   },
   {
    "final_theme": "Hardware & Robotics",
@@ -1478,17 +1423,6 @@
    "created_at": "2026-12-12"
   },
   {
-   "final_theme": "Dev Tools",
-   "title": "Show HN: Tutki – LaTeX editor with sub-second compile and agentic support",
-   "llm_problem": "",
-   "community": "show_hn",
-   "source": "hackernews",
-   "points": 5,
-   "comments": 2,
-   "url": "https://news.ycombinator.com/item?id=50830378",
-   "created_at": "2026-12-09"
-  },
-  {
    "final_theme": "Design & Creator",
    "title": "Show HN: I made a visual Browser because I got sick of tabs",
    "llm_problem": "",
@@ -1497,17 +1431,6 @@
    "points": 4,
    "comments": 2,
    "url": "https://news.ycombinator.com/item?id=50874946",
-   "created_at": "2026-12-13"
-  },
-  {
-   "final_theme": "Consumer & Social",
-   "title": "Ask HN: Should I switch Cursor plans?",
-   "llm_problem": "",
-   "community": "ask_hn",
-   "source": "hackernews",
-   "points": 3,
-   "comments": 2,
-   "url": "https://news.ycombinator.com/item?id=50881090",
    "created_at": "2026-12-13"
   },
   {
@@ -1522,6 +1445,17 @@
    "created_at": "2026-12-14"
   },
   {
+   "final_theme": "Consumer & Social",
+   "title": "Ask HN: Should I switch Cursor plans?",
+   "llm_problem": "",
+   "community": "ask_hn",
+   "source": "hackernews",
+   "points": 3,
+   "comments": 2,
+   "url": "https://news.ycombinator.com/item?id=50881090",
+   "created_at": "2026-12-13"
+  },
+  {
    "final_theme": "AI Apps",
    "title": "Ask HN: What's Going on with ChatGPT MCP, Plugins, Apps, etc.?",
    "llm_problem": "",
@@ -1531,18 +1465,29 @@
    "comments": 1,
    "url": "https://news.ycombinator.com/item?id=50869595",
    "created_at": "2026-12-12"
+  },
+  {
+   "final_theme": "AI Apps",
+   "title": "Ask HN: Getting users from ChatGPT but almost none from Google. Why?",
+   "llm_problem": "",
+   "community": "ask_hn",
+   "source": "hackernews",
+   "points": 4,
+   "comments": 1,
+   "url": "https://news.ycombinator.com/item?id=50889263",
+   "created_at": "2026-12-14"
   }
  ],
  "communities": [
   {
    "source": "hackernews",
    "community": "hackernews",
-   "posts": 37069
+   "posts": 37070
   },
   {
    "source": "hackernews",
    "community": "show_hn",
-   "posts": 4182
+   "posts": 4183
   },
   {
    "source": "hackernews",
