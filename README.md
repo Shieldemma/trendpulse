@@ -7,7 +7,7 @@ TrendPulse reads Hacker News and 38 subreddits every week. It finds the posts wh
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-Parquet-150458?logo=pandas&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-weekly-2088FF?logo=githubactions&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-15%20passing-0A9EDC?logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-16%20passing-0A9EDC?logo=pytest&logoColor=white)
 
 > **Real data.** Every number on the dashboard comes from public posts collected by the weekly job. The repo commits the data it used, so any result can be traced back to the posts behind it.
 
@@ -77,7 +77,7 @@ tests/           pytest suite, including a synthetic world with planted trends
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                      # 15 tests, no network needed
+pytest -q                      # 16 tests, no network needed
 trendpulse collect             # first run backfills 180 days of Hacker News
 trendpulse label               # optional: needs ANTHROPIC_API_KEY
 trendpulse build               # writes reports/latest.md and site/index.html

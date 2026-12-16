@@ -34,8 +34,13 @@ A transparent phrase score, not a black box:
 - **Weak signals (1 point):** frustration words ("frustrating", "tedious",
   "manually", "broken"), and a question mark in an Ask HN or Reddit title.
 
-Score 2 or more makes a problem post. Show HN posts need a strong signal,
-because a launch post describing its own origin story is not a request.
+Score 2 or more makes a problem post. Show HN and Launch HN posts need a
+strong signal in the title, because a launch post's body telling the
+founder's origin story ("I got tired of...") is not a request.
+
+Plain "alternative to X" only counts when it is asked for ("any
+alternative to", "looking for an alternative", or inside an Ask HN), so a
+news headline such as "Alternative to Medicare for All" is not a request.
 
 ## 4. Optional LLM check
 

@@ -4,7 +4,8 @@ A transparent weighted-phrase score. Strong signals (an explicit request for
 a tool, "I wish there was", "how do you handle") score 2; weaker ones
 (frustration words, a question in an Ask HN title) score 1. A post with a
 score of 2 or more is a problem post. Launch posts (Show HN) need a strong
-signal, since describing your own product's problem is not a request.
+signal in the title: a launch post's body describing the founder's own
+problem is backstory, not a request. "Launch HN" counts as a launch post.
 """
 
 from __future__ import annotations
@@ -26,7 +27,8 @@ STRONG = [
     r"would (?:you |anyone )?pay for",
     r"need (?:a|an) (?:better |simple |easier )?(?:way|tool|app) to",
     r"(?:recommend|recommendation)s? (?:for )?(?:a |an )?(?:tool|app|software|service)",
-    r"alternatives? (?:to|for)",
+    r"(?:any|good|best|looking for|need|recommend)\w* (?:an? )?(?:open[- ]source )?alternatives? (?:to|for)",
+    r"^ask hn:.*alternatives? (?:to|for)",
     r"drives? me (?:crazy|nuts|insane)",
     r"spend(?:ing|s)? (?:hours|days|so much time)",
     r"waste (?:of )?(?:time|hours)",
@@ -57,8 +59,16 @@ _STRONG = [re.compile(p) for p in STRONG]
 _WEAK = [re.compile(p) for p in WEAK]
 
 
+def _community(title: str, community: str) -> str:
+    # "Launch HN" posts are YC launch announcements: treat them like Show HN
+    if (title or "").lower().startswith("launch hn"):
+        return "show_hn"
+    return community
+
+
 def score(title: str, text: str = "", community: str = "") -> tuple[int, bool]:
     """Return (score, has_strong_signal)."""
+    community = _community(title, community)
     blob = f"{title or ''} {text or ''}".lower()
     strong = sum(1 for p in _STRONG if p.search(blob))
     weak = sum(1 for p in _WEAK if p.search(blob))
@@ -71,10 +81,11 @@ def score(title: str, text: str = "", community: str = "") -> tuple[int, bool]:
 
 
 def is_problem(title: str, text: str = "", community: str = "") -> bool:
-    s, strong = score(title, text, community)
-    if community == "show_hn":
-        return strong
-    return s >= 2
+    if _community(title, community) == "show_hn":
+        # a launch post's body tells the founder's backstory ("I got tired of...");
+        # only a request in the title counts
+        return score(title, "", community)[1]
+    return score(title, text, community)[0] >= 2
 
 
 def label(df: pd.DataFrame) -> pd.DataFrame:

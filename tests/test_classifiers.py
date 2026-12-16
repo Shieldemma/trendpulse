@@ -33,3 +33,11 @@ def test_show_hn_needs_strong_signal():
     # a launch post that mentions frustration is not a request
     assert not problems.is_problem("Show HN: my frustrating weekend project, help welcome", community="show_hn")
     assert problems.is_problem("Show HN: I was tired of writing invoices so I built this", community="show_hn")
+
+
+def test_news_headlines_and_launches_are_not_requests():
+    assert not problems.is_problem("Alternative to Medicare for All", community="hackernews")
+    assert not problems.is_problem("Launch HN: AgentJam (YC W25) - help your agent talk to agents",
+                                   "I built this because I got tired of writing glue code", community="hackernews")
+    assert problems.is_problem("Ask HN: Alternatives to HashiCorp HCP Terraform?", community="ask_hn")
+    assert problems.is_problem("Any open source alternative to Hacker News?", community="ask_hn")
