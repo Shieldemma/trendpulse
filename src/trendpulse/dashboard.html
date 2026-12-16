@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrendPulse: what problems are people asking to have solved?</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --border: #e4e4e0;
+  --grid: #ececea;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --link: #1b64be;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --pos: #257de0; --neg: #ec4647; --neutral: #c9c9c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c; --grid: #262626;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --link: #6aabf1;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --pos: #338ced; --neg: #eb6263; --neutral: #4a4a4a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c; --grid: #262626;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --link: #6aabf1;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  --pos: #338ced; --neg: #eb6263; --neutral: #4a4a4a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+header h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--text-secondary); max-width: 720px; }
+.meta { font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+.kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.kpi .v { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: 13px; color: var(--text-secondary); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.card h2 { font-size: 18px; margin: 0 0 4px; }
+.card .sub { font-size: 13px; color: var(--text-secondary); margin: 0 0 14px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+button.chip { font: inherit; font-size: 13px; border: 1px solid var(--border); background: transparent;
+  color: var(--text-primary); border-radius: 999px; padding: 3px 10px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+button.chip[aria-pressed="true"] { border-color: var(--text-secondary); font-weight: 600; }
+button.chip .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+button.link { font: inherit; font-size: 13px; background: none; border: 0; color: var(--link); cursor: pointer; padding: 0; }
+svg text { fill: var(--text-secondary); font-size: 12px; }
+svg .lbl { fill: var(--text-primary); }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 280px; }
+.tip b { font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.signals { list-style: none; padding: 0; margin: 0; }
+.signals li { padding: 10px 0; border-bottom: 1px solid var(--grid); }
+.signals li:last-child { border-bottom: 0; }
+.signals a { color: var(--text-primary); text-decoration: none; font-weight: 550; }
+.signals a:hover { text-decoration: underline; }
+.signals .m { font-size: 12px; color: var(--text-secondary); }
+.tag { display: inline-block; font-size: 11px; border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; margin-right: 6px; color: var(--text-secondary); }
+.note { font-size: 13px; color: var(--text-secondary); }
+.note a, .meta a { color: var(--link); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <h1>TrendPulse</h1>
+    <p>Which problems are founders, developers and small-business owners asking someone to solve, and which themes are gaining ground? Read weekly from Hacker News and Reddit.</p>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <h2>Theme momentum</h2>
+    <p class="sub" id="mom-sub"></p>
+    <div id="mom-chart"></div>
+    <div class="legend">
+      <span><i style="background:var(--pos)"></i>Rising, significant</span>
+      <span><i style="background:var(--neg)"></i>Falling, significant</span>
+      <span><i style="background:var(--neutral)"></i>Not significant or too few posts</span>
+      <span>Whiskers: 95% interval</span>
+    </div>
+    <p><button class="link" id="mom-toggle" aria-expanded="false">Show as table</button></p>
+    <div id="mom-table" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Share of posts by week</h2>
+    <p class="sub">Pick up to four themes. Each line is the theme's share of all posts that week.</p>
+    <div class="row" id="week-chips"></div>
+    <div id="week-chart"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>This week's problem signals</h2>
+      <p class="sub">Posts from the last 7 days that describe a pain point or ask for a tool, ranked by discussion.</p>
+      <ul class="signals" id="signals"></ul>
+    </section>
+    <section class="card">
+      <h2>Emerging terms</h2>
+      <p class="sub">Words in titles over-represented in the last 30 days against the 150 days before (weighted log-odds z-score).</p>
+      <div id="terms"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Where the posts come from</h2>
+    <p class="sub" id="comm-sub"></p>
+    <div id="comm"></div>
+  </section>
+
+  <p class="note" id="method"></p>
+</div>
+<div class="tip" id="tip" role="status"></div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const fmtInt = n => n == null ? "–" : n.toLocaleString("en-US");
+const fmtPct = x => x == null ? "n/a" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(Math.round(x * 100)) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tip = document.getElementById("tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function roundedBar(x0, x1, y, h, r) {
+  // bar anchored at x0 (the zero line), 4px rounded at the data end only
+  const w = Math.abs(x1 - x0); r = Math.min(r, w / 2, h / 2);
+  if (w < 0.5) return "";
+  if (x1 >= x0) return `M${x0},${y}H${x1 - r}Q${x1},${y} ${x1},${y + r}V${y + h - r}Q${x1},${y + h} ${x1 - r},${y + h}H${x0}Z`;
+  return `M${x0},${y}H${x1 + r}Q${x1},${y} ${x1},${y + r}V${y + h - r}Q${x1},${y + h} ${x1 + r},${y + h}H${x0}Z`;
+}
+
+function header() {
+  const s = DATA.summary, w = DATA.window;
+  const src = Object.entries(s.by_source).map(([k, v]) => `${k === "hackernews" ? "Hacker News" : "Reddit"} ${fmtInt(v)}`).join(" · ");
+  document.getElementById("meta").innerHTML =
+    `Data to ${esc(s.as_of)} · posts on record since ${esc(s.first_post)} (${esc(src)}) · <a href="https://github.com/Shieldemma/trendpulse">Source code and method</a>`;
+  const k = [
+    [s.posts_week, "posts read in the last 7 days"],
+    [s.problems_week, "describe a problem or ask for a tool"],
+    [s.communities_week, "communities this week"],
+    [s.posts_total, "posts on record"],
+  ];
+  document.getElementById("kpis").innerHTML = k.map(([v, l]) => `<div class="kpi"><div class="v">${fmtInt(v)}</div><div class="l">${l}</div></div>`).join("");
+  document.getElementById("mom-sub").textContent =
+    `Change in each theme's share of posts: ${w.current[0]} to ${w.current[1]} against ${w.previous[0]} to ${w.previous[1]}` +
+    ` (${w.sources.map(x => x === "hackernews" ? "Hacker News" : "Reddit").join(" and ")}).` +
+    (w.reduced ? " History is still short, so the windows are shorter than 90 days." : "");
+}
+
+function momentum() {
+  const rows = DATA.momentum.filter(m => m.change != null);
+  const box = document.getElementById("mom-chart");
+  const W = Math.max(box.clientWidth || 900, 520), rowH = 26, top = 8, padL = 150, padR = 64;
+  const H = top + rows.length * rowH + 26;
+  const lo = Math.min(-0.25, ...rows.map(m => Math.max(m.change_low, -1)));
+  const hi = Math.max(0.25, ...rows.map(m => Math.min(m.change_high, 3)));
+  const x = v => padL + (Math.min(Math.max(v, lo), hi) - lo) / (hi - lo) * (W - padL - padR);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Change in share of posts by theme" });
+  // grid + axis ticks
+  const step = (hi - lo) > 2 ? 0.5 : (hi - lo) > 1 ? 0.25 : 0.1;
+  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) {
+    el("line", { x1: x(t), x2: x(t), y1: top - 4, y2: H - 22, stroke: "var(--grid)" }, svg);
+    el("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, svg).textContent = fmtPct(t);
+  }
+  el("line", { x1: x(0), x2: x(0), y1: top - 4, y2: H - 22, stroke: "var(--text-secondary)", "stroke-width": 1 }, svg);
+  rows.forEach((m, i) => {
+    const y = top + i * rowH, h = 14, yb = y + (rowH - h) / 2, cy = y + rowH / 2;
+    const fill = !m.significant ? "var(--neutral)" : m.change > 0 ? "var(--pos)" : "var(--neg)";
+    el("text", { x: padL - 10, y: cy + 4, "text-anchor": "end", class: "lbl" }, svg).textContent = m.theme;
+    el("path", { d: roundedBar(x(0), x(m.change), yb, h, 4), fill }, svg);
+    el("line", { x1: x(m.change_low), x2: x(m.change_high), y1: cy, y2: cy, stroke: "var(--text-secondary)", "stroke-width": 1.5 }, svg);
+    for (const v of [m.change_low, m.change_high]) el("line", { x1: x(v), x2: x(v), y1: cy - 4, y2: cy + 4, stroke: "var(--text-secondary)", "stroke-width": 1.5 }, svg);
+    el("text", { x: W - padR + 8, y: cy + 4, class: "lbl" }, svg).textContent = fmtPct(m.change);
+    const hit = el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(
+      `<b>${esc(m.theme)}</b><br>Share: ${(m.share_previous * 100).toFixed(1)}% → ${(m.share_current * 100).toFixed(1)}% (${fmtPct(m.change)})` +
+      `<br>95% interval: ${fmtPct(m.change_low)} to ${fmtPct(m.change_high)}` +
+      `<br>Posts: ${fmtInt(m.posts_previous)} → ${fmtInt(m.posts_current)} · p = ${m.p_value < 0.001 ? "<0.001" : m.p_value.toFixed(3)}` +
+      `<br>Problem posts now: ${fmtInt(m.problem_posts)}` + (m.enough_data ? "" : "<br><i>Too few posts to call</i>"), ev));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  box.replaceChildren(svg);
+  const t = document.getElementById("mom-table");
+  t.innerHTML = `<table><thead><tr><th>Theme</th><th class="n">Share before</th><th class="n">Share now</th><th class="n">Change</th><th class="n">95% interval</th><th class="n">Posts now</th><th class="n">p</th><th class="n">Problem posts</th></tr></thead><tbody>` +
+    DATA.momentum.map(m => `<tr><td>${esc(m.theme)}</td><td class="n">${(m.share_previous * 100).toFixed(1)}%</td><td class="n">${(m.share_current * 100).toFixed(1)}%</td><td class="n">${fmtPct(m.change)}</td><td class="n">${fmtPct(m.change_low)} to ${fmtPct(m.change_high)}</td><td class="n">${fmtInt(m.posts_current)}</td><td class="n">${m.p_value < 0.001 ? "<0.001" : m.p_value.toFixed(3)}</td><td class="n">${fmtInt(m.problem_posts)}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+const SLOTS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+const picked = new Map(); // theme -> slot index; a theme keeps its colour while selected
+function weekly() {
+  const themes = Object.keys(DATA.weekly.series);
+  const chips = document.getElementById("week-chips");
+  if (!picked.size) {
+    const rising = DATA.momentum.filter(m => m.direction === "rising").map(m => m.theme);
+    const byShare = [...DATA.momentum].sort((a, b) => b.share_current - a.share_current).map(m => m.theme);
+    for (const t of [...rising, ...byShare]) if (themes.includes(t) && picked.size < 3 && !picked.has(t)) picked.set(t, picked.size);
+  }
+  chips.innerHTML = themes.sort().map(t => {
+    const on = picked.has(t);
+    return `<button class="chip" aria-pressed="${on}" data-t="${esc(t)}">${on ? `<span class="sw" style="background:${SLOTS[picked.get(t)]}"></span>` : ""}${esc(t)}</button>`;
+  }).join("");
+  chips.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const t = b.dataset.t;
+    if (picked.has(t)) picked.delete(t);
+    else if (picked.size < 4) { const used = new Set(picked.values()); picked.set(t, [0, 1, 2, 3].find(i => !used.has(i))); }
+    weekly();
+  });
+  drawWeekly();
+}
+function drawWeekly() {
+  const box = document.getElementById("week-chart");
+  const weeks = DATA.weekly.weeks, sel = [...picked.keys()];
+  const W = Math.max(box.clientWidth || 900, 520), H = 300, pl = 44, pr = 130, pt = 12, pb = 28;
+  if (!weeks.length || !sel.length) { box.innerHTML = `<p class="note">${weeks.length ? "Pick a theme above." : "Not enough complete weeks yet."}</p>`; return; }
+  const maxY = Math.max(0.02, ...sel.flatMap(t => DATA.weekly.series[t])) * 1.12;
+  const x = i => pl + (weeks.length === 1 ? 0 : i / (weeks.length - 1)) * (W - pl - pr);
+  const y = v => pt + (1 - v / maxY) * (H - pt - pb);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Weekly share of posts for selected themes" });
+  const yStep = maxY > 0.2 ? 0.05 : maxY > 0.08 ? 0.02 : 0.01;
+  for (let v = 0; v <= maxY; v += yStep) {
+    el("line", { x1: pl, x2: W - pr, y1: y(v), y2: y(v), stroke: "var(--grid)" }, svg);
+    el("text", { x: pl - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = Math.round(v * 100) + "%";
+  }
+  const every = Math.ceil(weeks.length / 8);
+  weeks.forEach((wk, i) => { if (i % every === 0) el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = new Date(wk + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); });
+  // end labels, nudged apart so they never collide
+  const ends = sel.map(t => ({ t, y: y(DATA.weekly.series[t].at(-1)) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  for (const t of sel) {
+    const vals = DATA.weekly.series[t], col = SLOTS[picked.get(t)];
+    el("path", { d: vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(""), fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    el("circle", { cx: x(vals.length - 1), cy: y(vals.at(-1)), r: 4, fill: col, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    const e = ends.find(o => o.t === t);
+    el("text", { x: W - pr + 10, y: e.y + 4, class: "lbl" }, svg).textContent = t;
+  }
+  const cross = el("line", { y1: pt, y2: H - pb, stroke: "var(--text-secondary)", "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+  const hit = el("rect", { x: pl, y: pt, width: W - pl - pr, height: H - pt - pb, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(weeks.length - 1, Math.round((px - pl) / (W - pl - pr) * (weeks.length - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    const items = sel.map(t => [t, DATA.weekly.series[t][i]]).sort((a, b) => b[1] - a[1]);
+    showTip(`<b>Week of ${esc(weeks[i])}</b><br>` + items.map(([t, v]) => `<span class="sw" style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${SLOTS[picked.get(t)]}"></span> ${esc(t)}: ${(v * 100).toFixed(1)}%`).join("<br>"), ev);
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+  box.replaceChildren(svg);
+}
+
+function lists() {
+  const sig = DATA.signals;
+  document.getElementById("signals").innerHTML = sig.length ? sig.map(s => {
+    const where = s.source === "reddit" ? "r/" + s.community : s.community === "ask_hn" ? "Ask HN" : s.community === "show_hn" ? "Show HN" : "Hacker News";
+    const summary = s.llm_problem ? `<div class="m">${esc(s.llm_problem)}</div>` : "";
+    return `<li><span class="tag">${esc(s.final_theme)}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${summary}<div class="m">${esc(where)} · ${fmtInt(s.points)} points · ${fmtInt(s.comments)} comments · ${esc(s.created_at)}</div></li>`;
+  }).join("") : `<li class="note">No problem posts in the last 7 days.</li>`;
+  const terms = DATA.terms;
+  document.getElementById("terms").innerHTML = terms.length ? `<table><thead><tr><th>Term</th><th class="n">Posts, 30 days</th><th class="n">Posts, 150 days before</th><th class="n">z</th></tr></thead><tbody>` +
+    terms.map(t => `<tr title="${esc(t.example)}"><td>${esc(t.term)}</td><td class="n">${fmtInt(t.recent)}</td><td class="n">${fmtInt(t.base)}</td><td class="n">${t.z.toFixed(1)}</td></tr>`).join("") + `</tbody></table>` :
+    `<p class="note">Not enough history yet.</p>`;
+  const c = DATA.communities;
+  document.getElementById("comm-sub").textContent = `Top ${c.length} communities by posts in the last ${DATA.window.days} days.`;
+  document.getElementById("comm").innerHTML = `<table><thead><tr><th>Community</th><th>Source</th><th class="n">Posts</th></tr></thead><tbody>` +
+    c.map(r => `<tr><td>${esc(r.source === "reddit" ? "r/" + r.community : r.community)}</td><td>${r.source === "reddit" ? "Reddit" : "Hacker News"}</td><td class="n">${fmtInt(r.posts)}</td></tr>`).join("") + `</tbody></table>`;
+  const llm = DATA.llm, pct = v => Math.round(v * 100) + "%";
+  document.getElementById("method").innerHTML =
+    `Themes come from a keyword lexicon; problem posts from a transparent phrase score. ` +
+    (llm.labelled ? `An LLM re-read ${fmtInt(llm.labelled)} problem posts: it agreed with the keyword theme ${pct(llm.theme_agreement)} of the time and confirmed ${pct(llm.problem_confirmed || 0)} of flagged problems; its labels are used where present. ` : ``) +
+    `${pct(DATA.summary.classified_share)} of posts matched at least one theme. Significance: two-proportion z-test, p < 0.05, at least 20 posts in each window. ` +
+    `<a href="https://github.com/Shieldemma/trendpulse/blob/main/docs/methodology.md">Full methodology</a>.`;
+}
+
+document.getElementById("mom-toggle").onclick = e => {
+  const t = document.getElementById("mom-table"), open = t.hidden;
+  t.hidden = !open; e.target.setAttribute("aria-expanded", open); e.target.textContent = open ? "Hide table" : "Show as table";
+};
+if (DATA) { header(); momentum(); weekly(); lists(); }
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { momentum(); drawWeekly(); }, 150); });
+</script>
+</body>
+</html>

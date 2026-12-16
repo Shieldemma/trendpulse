@@ -1,0 +1,59 @@
+# Where TrendPulse reads posts from.
+# Hacker News needs no credentials. Reddit works best with app-only OAuth
+# (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET); without them it tries the public
+# JSON endpoints and skips Reddit if they refuse.
+
+backfill_days: 180          # history fetched on the first run
+overlap_days: 3             # re-fetch this much on each run so scores and comment counts settle
+
+hackernews:
+  enabled: true
+  min_points: 3             # server-side filter: drops posts nobody engaged with
+
+reddit:
+  enabled: true
+  max_pages_per_sub: 10     # 100 posts per page; Reddit listings stop at ~1,000
+  subreddits:
+    # founders and operators
+    - startups
+    - SaaS
+    - Entrepreneur
+    - smallbusiness
+    - indiehackers
+    - sidehustle
+    # builders
+    - webdev
+    - programming
+    - ExperiencedDevs
+    - devops
+    - sysadmin
+    - selfhosted
+    - LocalLLaMA
+    - ClaudeAI
+    - ChatGPTCoding
+    # data
+    - dataengineering
+    - datascience
+    - analytics
+    - excel
+    # security and crypto
+    - netsec
+    - cybersecurity
+    - ethereum
+    - ethdev
+    - CryptoCurrency
+    # industries
+    - ecommerce
+    - shopify
+    - realestateinvesting
+    - Landlord
+    - AirBnBHosts
+    - smallbusinessowners
+    - Accounting
+    - bookkeeping
+    - healthIT
+    - Teachers
+    - recruiting
+    - logistics
+    - Construction
+    - gamedev

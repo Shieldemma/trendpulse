@@ -1,0 +1,471 @@
+# Theme lexicon for the keyword classifier.
+# Each term is matched case-insensitively on word boundaries; a term may be a
+# phrase. Title hits count double. A post gets every theme that scores >= 1 and
+# a primary theme (highest score; ties go to the earlier theme in this file,
+# so put specific themes before broad ones).
+#
+# Keep terms specific: "AI" alone is too broad to mean anything, "agent" alone
+# collides with sales agents and real-estate agents.
+
+AI Coding:
+  - claude code
+  - cursor ide
+  - cursor ai
+  - copilot
+  - codex cli
+  - openai codex
+  - vibe coding
+  - vibecoding
+  - vibe coded
+  - vibecoded
+  - ai-generated code
+  - ai generated code
+  - ai-written code
+  - coding agent
+  - coding agents
+  - windsurf
+  - aider
+  - code review bot
+  - ai code review
+  - claude.md
+  - agents.md
+
+AI Agents:
+  - ai agent
+  - ai agents
+  - agentic
+  - multi-agent
+  - mcp server
+  - model context protocol
+  - tool calling
+  - function calling
+  - browser agent
+  - computer use
+  - langgraph
+  - crewai
+  - autogen
+
+LLM Infra:
+  - llm inference
+  - inference server
+  - vllm
+  - llama.cpp
+  - ollama
+  - gguf
+  - quantization
+  - fine-tuning
+  - fine tuning
+  - lora
+  - embeddings
+  - vector database
+  - vector db
+  - rag pipeline
+  - retrieval augmented
+  - token cost
+  - context window
+  - openrouter
+  - llm gateway
+  - llm router
+  - eval harness
+  - llm evals
+
+AI Apps:
+  - chatgpt
+  - claude
+  - gemini
+  - gpt-5
+  - gpt-4
+  - llm
+  - llms
+  - large language model
+  - generative ai
+  - genai
+  - ai app
+  - ai tool
+  - ai tools
+  - ai assistant
+  - ai wrapper
+
+Crypto:
+  - crypto
+  - cryptocurrency
+  - bitcoin
+  - ethereum
+  - solana
+  - blockchain
+  - web3
+  - defi
+  - smart contract
+  - smart contracts
+  - stablecoin
+  - stablecoins
+  - wallet drainer
+  - token launch
+  - airdrop
+  - nft
+  - layer 2
+  - rollup
+  - onchain
+  - on-chain
+
+Security:
+  - security
+  - vulnerability
+  - vulnerabilities
+  - cve
+  - exploit
+  - exploited
+  - malware
+  - ransomware
+  - phishing
+  - breach
+  - data breach
+  - zero-day
+  - 0day
+  - pentest
+  - penetration test
+  - supply chain attack
+  - prompt injection
+  - post-quantum
+  - post quantum
+  - pqc
+  - ssh hardening
+  - soc 2
+  - soc2
+  - mfa
+  - 2fa
+  - passkey
+  - passkeys
+
+Dev Tools:
+  - ide
+  - debugger
+  - linter
+  - compiler
+  - git
+  - github
+  - gitlab
+  - pull request
+  - code review
+  - monorepo
+  - ci pipeline
+  - test suite
+  - unit tests
+  - api client
+  - sdk
+  - cli tool
+  - vscode
+  - neovim
+  - rust
+  - golang
+  - typescript
+
+Cloud & DevOps:
+  - kubernetes
+  - k8s
+  - docker
+  - terraform
+  - aws
+  - gcp
+  - azure
+  - vps
+  - hetzner
+  - serverless
+  - observability
+  - monitoring
+  - on-call
+  - oncall
+  - incident
+  - devops
+  - homelab
+  - self-hosted
+  - self hosted
+  - selfhosted
+  - nginx
+  - ci/cd
+
+Data Infra:
+  - data pipeline
+  - data pipelines
+  - etl
+  - elt
+  - dbt
+  - data warehouse
+  - snowflake
+  - bigquery
+  - databricks
+  - spark
+  - airflow
+  - postgres
+  - postgresql
+  - duckdb
+  - clickhouse
+  - data quality
+  - data engineering
+  - dashboard
+  - dashboards
+  - power bi
+  - tableau
+  - looker
+  - spreadsheet
+  - spreadsheets
+  - excel
+  - google sheets
+
+Fintech:
+  - fintech
+  - payments
+  - payment processor
+  - stripe
+  - invoice
+  - invoices
+  - invoicing
+  - accounts payable
+  - accounts receivable
+  - bookkeeping
+  - accounting
+  - quickbooks
+  - xero
+  - netsuite
+  - reconciliation
+  - payroll
+  - banking
+  - neobank
+  - credit card
+  - expense
+  - expenses
+
+E-commerce:
+  - ecommerce
+  - e-commerce
+  - shopify
+  - woocommerce
+  - amazon seller
+  - amazon fba
+  - etsy
+  - ebay
+  - marketplace seller
+  - dropshipping
+  - inventory
+  - product listings
+  - poshmark
+  - depop
+
+Sales & Marketing:
+  - marketing
+  - seo
+  - cold email
+  - cold outreach
+  - lead generation
+  - leads
+  - crm
+  - hubspot
+  - salesforce
+  - sales team
+  - conversion rate
+  - landing page
+  - newsletter
+  - ads
+  - google ads
+  - facebook ads
+  - influencer
+  - content marketing
+  - outbound
+
+HR & Recruiting:
+  - recruiting
+  - recruiter
+  - recruiters
+  - hiring
+  - job search
+  - job hunt
+  - resume
+  - interview
+  - interviews
+  - applicant tracking
+  - ats
+  - onboarding employees
+  - layoff
+  - layoffs
+  - hr software
+
+Healthcare:
+  - healthcare
+  - health care
+  - hospital
+  - clinic
+  - patients
+  - ehr
+  - emr
+  - hipaa
+  - medicaid
+  - medicare
+  - insurance claims
+  - prior authorization
+  - therapist
+  - telehealth
+  - physician
+  - nurse
+
+Legal & GovTech:
+  - legal
+  - lawyer
+  - lawyers
+  - law firm
+  - contract review
+  - compliance
+  - gdpr
+  - regulation
+  - regulatory
+  - government
+  - govtech
+  - court
+  - lawsuit
+  - eu ai act
+
+Education:
+  - education
+  - edtech
+  - teacher
+  - teachers
+  - students
+  - student
+  - classroom
+  - curriculum
+  - tutoring
+  - courses
+  - learning platform
+  - homework
+
+Proptech:
+  - real estate
+  - landlord
+  - landlords
+  - tenant
+  - tenants
+  - property management
+  - rental property
+  - airbnb
+  - short-term rental
+  - short term rental
+  - vrbo
+  - mortgage
+  - realtor
+
+Logistics & Field:
+  - logistics
+  - shipping
+  - freight
+  - trucking
+  - warehouse
+  - delivery
+  - supply chain
+  - field service
+  - contractor
+  - contractors
+  - construction
+  - plumber
+  - hvac
+  - dispatch
+  - fleet
+
+Climate & Energy:
+  - climate
+  - solar
+  - battery
+  - batteries
+  - ev charging
+  - electric vehicle
+  - carbon
+  - emissions
+  - energy grid
+  - power grid
+  - heat pump
+  - renewable
+
+Hardware & Robotics:
+  - hardware
+  - robot
+  - robots
+  - robotics
+  - drone
+  - drones
+  - 3d printing
+  - 3d printer
+  - pcb
+  - arduino
+  - raspberry pi
+  - firmware
+  - embedded
+  - semiconductor
+
+Bio & Science:
+  - biotech
+  - bioinformatics
+  - genomics
+  - protein
+  - drug discovery
+  - laboratory
+  - research paper
+  - arxiv
+  - physics
+  - chemistry
+
+Gaming:
+  - games
+  - gaming
+  - gamedev
+  - game dev
+  - unity
+  - unreal engine
+  - godot
+  - steam
+  - indie game
+
+Design & Creator:
+  - design
+  - designer
+  - designers
+  - figma
+  - ui design
+  - ux
+  - creator
+  - creators
+  - youtube
+  - youtuber
+  - podcast
+  - video editing
+  - photography
+  - illustration
+  - canva
+
+Productivity:
+  - productivity
+  - note-taking
+  - notion
+  - obsidian
+  - todo
+  - to-do
+  - calendar
+  - scheduling
+  - email inbox
+  - inbox
+  - time tracking
+  - workflow
+  - automation
+  - zapier
+  - n8n
+
+Consumer & Social:
+  - social media
+  - social network
+  - dating
+  - community app
+  - messaging app
+  - reddit
+  - twitter
+  - instagram
+  - tiktok
+  - bluesky
+  - mastodon
+  - consumer app

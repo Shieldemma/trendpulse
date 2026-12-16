@@ -1,0 +1,119 @@
+"""Builds the analysis bundle and the weekly Markdown brief."""
+
+from __future__ import annotations
+
+import math
+
+import pandas as pd
+
+from . import trends
+
+
+def build(df_raw: pd.DataFrame) -> dict:
+    """Run every analysis and return a JSON-ready bundle."""
+    df = trends.prepare(df_raw)
+    as_of = trends.as_of_date(df)
+    w = trends.windows(df, as_of)
+    mom = trends.theme_momentum(df, w)
+    weekly = trends.weekly_share(df, w.sources, as_of)
+    terms = trends.emerging_terms(df, as_of)
+    signals = trends.problem_signals(df, as_of)
+    comm = (
+        df[df["created_at"] >= as_of - pd.Timedelta(days=w.days)]
+        .groupby(["source", "community"]).size().reset_index(name="posts")
+        .sort_values("posts", ascending=False)
+    )
+
+    def clean(v):
+        if isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
+            return None
+        if isinstance(v, pd.Timestamp):
+            return v.strftime("%Y-%m-%d")
+        if hasattr(v, "item"):
+            return v.item()
+        return v
+
+    def records(frame):
+        return [{k: clean(v) for k, v in r.items()} for r in frame.to_dict("records")]
+
+    return {
+        "summary": trends.summary(df, as_of),
+        "window": {
+            "days": w.days,
+            "current": [w.cur_start.strftime("%Y-%m-%d"), (w.as_of - pd.Timedelta(days=1)).strftime("%Y-%m-%d")],
+            "previous": [w.prev_start.strftime("%Y-%m-%d"), (w.cur_start - pd.Timedelta(days=1)).strftime("%Y-%m-%d")],
+            "sources": w.sources,
+            "reduced": w.reduced,
+        },
+        "momentum": records(mom),
+        "weekly": {
+            "weeks": [d.strftime("%Y-%m-%d") for d in weekly.index],
+            "series": {c: [round(float(x), 5) for x in weekly[c]] for c in weekly.columns if c != "Other"},
+        },
+        "terms": records(terms),
+        "signals": records(signals),
+        "communities": records(comm.head(40)),
+        "llm": trends.llm_agreement(df),
+    }
+
+
+def _pct(x):
+    return "n/a" if x is None else f"{x:+.0%}"
+
+
+def markdown(b: dict) -> str:
+    s, w = b["summary"], b["window"]
+    lines = [
+        f"# TrendPulse weekly brief: {s['as_of']}",
+        "",
+        f"{s['posts_week']:,} posts read in the last 7 days from {s['communities_week']} communities; "
+        f"{s['problems_week']:,} describe a problem or ask for a tool. "
+        f"{s['posts_total']:,} posts on record since {s['first_post']}.",
+        "",
+        f"Theme momentum compares the last {w['days']} days ({w['current'][0]} to {w['current'][1]}) "
+        f"with the {w['days']} days before, using: {', '.join(w['sources'])}.",
+    ]
+    if w["reduced"]:
+        lines += ["", "> History is still short, so the windows are shorter than 90 days. Read changes with care."]
+    mom = [m for m in b["momentum"] if m["enough_data"]]
+    rising = [m for m in mom if m["direction"] == "rising"]
+    falling = [m for m in mom if m["direction"] == "falling"]
+    lines += ["", "## Rising themes (significant at p < 0.05)", ""]
+    if rising:
+        lines += ["| Theme | Change in share | 95% interval | Posts (now / before) | Problem posts |", "|---|---|---|---|---|"]
+        for m in rising:
+            lines.append(
+                f"| {m['theme']} | {_pct(m['change'])} | {_pct(m['change_low'])} to {_pct(m['change_high'])} "
+                f"| {m['posts_current']:,} / {m['posts_previous']:,} | {m['problem_posts']:,} |"
+            )
+    else:
+        lines.append("No theme rose by a statistically clear margin.")
+    new = [m for m in b["momentum"] if m["direction"] == "new"]
+    if new:
+        lines += ["", "## New themes (no posts in the earlier window)", ""]
+        lines += [f"- **{m['theme']}**: {m['posts_current']:,} posts" for m in new]
+    lines += ["", "## Falling themes", ""]
+    lines += [f"- **{m['theme']}** {_pct(m['change'])} ({m['posts_current']:,} posts)" for m in falling] or ["None."]
+    lines += ["", "## Emerging terms (last 30 days vs the 150 before)", ""]
+    for t in b["terms"][:15]:
+        ex = f" e.g. \"{t['example']}\"" if t.get("example") else ""
+        lines.append(f"- `{t['term']}` ({t['recent']} posts, z = {t['z']:.1f}){ex}")
+    lines += ["", "## This week's problem signals", ""]
+    for sig in b["signals"]:
+        what = sig.get("llm_problem") or sig["title"]
+        lines.append(
+            f"- **{sig['final_theme']}**: [{what}]({sig['url']}) "
+            f"({sig['community']}, {sig['points']} points, {sig['comments']} comments)"
+        )
+    llm = b["llm"]
+    if llm.get("labelled"):
+        lines += [
+            "",
+            "## Classifier check",
+            "",
+            f"An LLM re-read {llm['labelled']:,} problem posts. It agreed with the keyword theme "
+            f"{llm['theme_agreement']:.0%} of the time and confirmed "
+            f"{(llm['problem_confirmed'] or 0):.0%} of keyword-flagged problems.",
+        ]
+    lines += ["", "_Generated by TrendPulse. Method: docs/methodology.md._", ""]
+    return "\n".join(lines)
