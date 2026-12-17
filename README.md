@@ -11,6 +11,22 @@ TrendPulse reads Hacker News and 38 subreddits every week. It finds the posts wh
 
 > **Real data.** Every number on the dashboard comes from public posts collected by the weekly job. The repo commits the data it used, so any result can be traced back to the posts behind it.
 
+![TrendPulse dashboard: theme momentum with 95% intervals](docs/dashboard.png)
+
+## What the first run found (data to 16 Dec 2026)
+
+From 91,888 Hacker News stories since June 2026, comparing the last 90 days with the 90 before:
+
+| Finding | Evidence |
+|---|---|
+| **Security is the fastest-rising theme** | Share of posts **+71%** (95% interval +55% to +88%), 975 posts vs 665 |
+| **Post-quantum cryptography broke out this month** | "post-quantum" and "cryptography" are among the most over-represented terms in the last 30 days (z = 11.7 and 13.8), led by the NSA's advice to move immediately |
+| **Healthcare is rising from a small base** | +52%, but the interval is wide (+15% to +102%) on 111 posts, so it needs a few more weeks |
+| **Climate & Energy, HR & Recruiting and Consumer & Social are losing share** | −29%, −21% and −20%, all significant |
+| **Most "AI" themes are flat** | AI Agents, AI Coding and LLM Infra changes are inside their intervals: lots of posts, no clear shift in share |
+
+The [latest brief](reports/latest.md) has the full tables and this week's problem posts, and updates every Thursday.
+
 ---
 
 ## Why I built this

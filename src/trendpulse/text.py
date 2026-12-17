@@ -41,7 +41,8 @@ def clean(text: str | None) -> str:
 
 
 def tokens(text: str) -> list[str]:
-    return _TOKEN.findall(text.lower())
+    # "huang's" and "huang" are the same word for trend counting
+    return [t[:-2] if t.endswith("'s") else t for t in _TOKEN.findall(text.lower())]
 
 
 def content_terms(text: str, bigrams: bool = True) -> list[str]:

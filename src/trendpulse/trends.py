@@ -198,15 +198,22 @@ def emerging_terms(
     # that shares a word with a kept term and has nearly the same count.
     counts = dict(zip(out["term"], out["recent"]))
     zs = dict(zip(out["term"], out["z"]))
+    # One story shows up as several terms ("jensen", "huang", "jensen huang").
+    # Pick phrases first, then keep a single word only if no kept phrase
+    # already accounts for at least half of its posts.
+    bigrams = [t for t in sorted(zs, key=zs.get, reverse=True) if " " in t]
+    unigrams = [t for t in sorted(zs, key=zs.get, reverse=True) if " " not in t]
     kept: list[str] = []
-    # strongest first; on a near-tie prefer the bigram, which reads as a phrase
-    for term in sorted(zs, key=lambda t: (-round(zs[t], 1), " " not in t)):
+    for term in bigrams:
         words = set(term.split())
         if any(words & set(k.split()) and abs(counts[k] - counts[term]) <= 0.2 * counts[term] for k in kept):
             continue
         kept.append(term)
-        if len(kept) >= top:
-            break
+    for term in unigrams:
+        if any(term in k.split() and counts[k] >= 0.5 * counts[term] for k in kept):
+            continue
+        kept.append(term)
+    kept = sorted(kept, key=zs.get, reverse=True)[:top]
     out = out.set_index("term").loc[kept].reset_index()
     examples = []
     for term in out["term"]:
