@@ -1,58 +1,58 @@
-# TrendPulse weekly brief: 2026-12-16
+# TrendPulse weekly brief: 2026-12-17
 
-3,436 posts read in the last 7 days from 3 communities; 20 describe a problem or ask for a tool. 91,888 posts on record since 2026-06-19.
+3,424 posts read in the last 7 days from 3 communities; 19 describe a problem or ask for a tool. 91,990 posts on record since 2026-06-19.
 
-Theme momentum compares the last 90 days (2026-09-17 to 2026-12-15) with the 90 days before, using: hackernews.
+Theme momentum compares the last 90 days (2026-09-18 to 2026-12-16) with the 90 days before, using: hackernews.
 
 ## Rising themes (significant at p < 0.05)
 
 | Theme | Change in share | 95% interval | Posts (now / before) | Problem posts |
 |---|---|---|---|---|
-| Security | +71% | +55% to +88% | 975 / 665 | 15 |
-| Healthcare | +52% | +15% to +102% | 111 / 85 | 2 |
-| Cloud & DevOps | +13% | +0% to +27% | 538 / 556 | 5 |
-| Dev Tools | +9% | +0% to +17% | 1,160 / 1,245 | 9 |
+| Security | +73% | +57% to +90% | 984 / 670 | 14 |
+| Healthcare | +52% | +14% to +101% | 111 / 86 | 2 |
+| Dev Tools | +10% | +1% to +19% | 1,172 / 1,255 | 10 |
 
 ## Falling themes
 
-- **AI Apps** -8% (1,688 posts)
-- **Consumer & Social** -20% (323 posts)
-- **HR & Recruiting** -21% (193 posts)
-- **Climate & Energy** -29% (246 posts)
+- **AI Apps** -7% (1,695 posts)
+- **Productivity** -19% (160 posts)
+- **Consumer & Social** -20% (321 posts)
+- **HR & Recruiting** -20% (195 posts)
+- **Climate & Energy** -28% (246 posts)
 
 ## Emerging terms (last 30 days vs the 150 before)
 
-- `nvidia` (310 posts, z = 17.2) e.g. "Nvidia Reinstates Jensen Huang as CEO"
-- `jensen` (177 posts, z = 16.4) e.g. "Nvidia Reinstates Jensen Huang as CEO"
-- `huang` (169 posts, z = 16.0) e.g. "Nvidia Reinstates Jensen Huang as CEO"
-- `cryptography` (102 posts, z = 13.8) e.g. "NSA advises immediate transition to post-quantum cryptography"
-- `jensen huang` (119 posts, z = 13.0) e.g. "Nvidia Reinstates Jensen Huang as CEO"
-- `gta` (86 posts, z = 12.5) e.g. "GTA 6 Running on Windows"
-- `hypothesis` (76 posts, z = 11.8) e.g. "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]"
-- `post-quantum` (78 posts, z = 11.7) e.g. "NSA advises immediate transition to post-quantum cryptography"
-- `riemann` (86 posts, z = 10.9) e.g. "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]"
-- `huang's` (63 posts, z = 10.8) e.g. "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations"
+- `nvidia` (341 posts, z = 17.0) e.g. "Nvidia Reinstates Jensen Huang as CEO"
+- `jensen huang` (153 posts, z = 14.7) e.g. "Nvidia Reinstates Jensen Huang as CEO"
+- `cryptography` (103 posts, z = 13.9) e.g. "NSA advises immediate transition to post-quantum cryptography"
+- `gta` (84 posts, z = 12.3) e.g. "GTA 6 Running on Windows"
+- `post-quantum` (81 posts, z = 12.1) e.g. "NSA advises immediate transition to post-quantum cryptography"
 - `lean` (79 posts, z = 9.9) e.g. "Lean verification of the Riemann Hypothesis"
-- `jensen huang's` (42 posts, z = 8.6) e.g. "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations"
-- `nsa` (41 posts, z = 8.6) e.g. "NSA advises immediate transition to post-quantum cryptography"
-- `encryption` (55 posts, z = 8.5) e.g. "UK government forced to admit it issued Apple a secret encryption order"
-- `vi` (41 posts, z = 8.2) e.g. "Nvidia Reinstates Jensen Huang as CEO"
+- `riemann hypothesis` (69 posts, z = 9.6) e.g. "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]"
+- `nsa` (45 posts, z = 9.1) e.g. "NSA advises immediate transition to post-quantum cryptography"
+- `encryption` (54 posts, z = 8.3) e.g. "UK government forced to admit it issued Apple a secret encryption order"
+- `post-quantum cryptography` (32 posts, z = 7.7) e.g. "NSA advises immediate transition to post-quantum cryptography"
+- `advent` (32 posts, z = 7.7) e.g. "Advent of Code 2026"
+- `bitcoin` (51 posts, z = 7.6) e.g. "GameStop exits its entire Bitcoin position at below purchase price"
+- `gta vi` (29 posts, z = 7.4) e.g. "GTA VI writer behind female protagonist deletes X account after online hate"
+- `breach` (64 posts, z = 7.2) e.g. "Ask HN: Were you notified by DoorDash about its 274M-account data breach?"
+- `cyberattack` (42 posts, z = 7.1) e.g. "Serious cyberattack thought backed by wealthy operators"
 
 ## This week's problem signals
 
-- **Other**: [Ask HN: How do you deal with AI anxiety?](https://news.ycombinator.com/item?id=50890747) (ask_hn, 676 points, 764 comments)
-- **Education**: [Ask HN: What are the best resources/examples for writing well?](https://news.ycombinator.com/item?id=50820868) (ask_hn, 433 points, 244 comments)
-- **Other**: [Ask HN: Is there is any open source Hacker News alternative?](https://news.ycombinator.com/item?id=50826155) (ask_hn, 36 points, 53 comments)
-- **Other**: [Ask HN: I'm tired of hearing about what AI will do. What have you done with it?](https://news.ycombinator.com/item?id=50902355) (ask_hn, 11 points, 22 comments)
-- **HR & Recruiting**: [Ask HN: How would you verify a developer's skills in the age of AI?](https://news.ycombinator.com/item?id=50821360) (ask_hn, 11 points, 20 comments)
+- **Other**: [Ask HN: How do you deal with AI anxiety?](https://news.ycombinator.com/item?id=50890747) (ask_hn, 677 points, 767 comments)
+- **Other**: [Ask HN: I'm tired of hearing about what AI will do. What have you done with it?](https://news.ycombinator.com/item?id=50902355) (ask_hn, 12 points, 22 comments)
+- **Education**: [What job is there even for me?](https://news.ycombinator.com/item?id=50919835) (ask_hn, 16 points, 17 comments)
 - **Security**: [Ask HN: What are your predictions for 2027?](https://news.ycombinator.com/item?id=50878976) (ask_hn, 21 points, 13 comments)
 - **Other**: [Ask HN: AI Engineers, how do you deal with overwhelm?](https://news.ycombinator.com/item?id=50879332) (ask_hn, 31 points, 5 comments)
+- **Other**: [Ask HN: Why are there no more unforgetable movies?](https://news.ycombinator.com/item?id=50897668) (ask_hn, 5 points, 16 comments)
 - **AI Apps**: [Ask HN: How do you use LLMs to write code without losing your mental model?](https://news.ycombinator.com/item?id=50879366) (ask_hn, 7 points, 12 comments)
 - **Hardware & Robotics**: [Ask HN: Where's Rosie? Is she worth finding?](https://news.ycombinator.com/item?id=50886027) (ask_hn, 10 points, 3 comments)
 - **Hardware & Robotics**: [Ask HN: How do App Store and Google Play reviews compare for B2B apps?](https://news.ycombinator.com/item?id=50862829) (ask_hn, 4 points, 4 comments)
+- **Dev Tools**: [Ask HN: How do you organize your monorepo?](https://news.ycombinator.com/item?id=50913951) (ask_hn, 5 points, 3 comments)
 - **Design & Creator**: [Show HN: I made a visual Browser because I got sick of tabs](https://news.ycombinator.com/item?id=50874946) (show_hn, 4 points, 2 comments)
-- **Cloud & DevOps**: [Ask HN: Alternatives to HashiCorp HCP Terraform](https://news.ycombinator.com/item?id=50894546) (ask_hn, 3 points, 2 comments)
 - **Consumer & Social**: [Ask HN: Should I switch Cursor plans?](https://news.ycombinator.com/item?id=50881090) (ask_hn, 3 points, 2 comments)
+- **Cloud & DevOps**: [Ask HN: Alternatives to HashiCorp HCP Terraform](https://news.ycombinator.com/item?id=50894546) (ask_hn, 3 points, 2 comments)
 - **AI Apps**: [Ask HN: What's Going on with ChatGPT MCP, Plugins, Apps, etc.?](https://news.ycombinator.com/item?id=50869595) (ask_hn, 6 points, 1 comments)
 - **AI Apps**: [Ask HN: Getting users from ChatGPT but almost none from Google. Why?](https://news.ycombinator.com/item?id=50889263) (ask_hn, 4 points, 1 comments)
 
